@@ -26,7 +26,7 @@ export default function AcademicMaterialsPage() {
   useEffect(() => {
     const fetchResources = async () => {
       setLoading(true)
-      const { data } = await supabase.from("resources").select("*")
+      const { data } = await supabase.from("resources_academics").select("*")
       if (data) setResources(data)
       setLoading(false)
     }
@@ -36,7 +36,6 @@ export default function AcademicMaterialsPage() {
   return (
     <div className="min-h-screen w-full bg-linear-to-br from-zinc-50 to-zinc-200 dark:from-black dark:to-zinc-900 flex flex-col items-center justify-center transition-colors duration-300">
       <div className=" w-full mx-auto p-6">
-        <Card className="shadow-lg">
           <CardHeader className="p-2 mt-4">
             <CardTitle className="text-center text-4xl">Academic Materials</CardTitle>
           </CardHeader>
@@ -86,7 +85,6 @@ export default function AcademicMaterialsPage() {
               </Link>
             </div>
           </CardContent>
-        </Card>
       </div>
     </div>
   )

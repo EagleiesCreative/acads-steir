@@ -4,8 +4,6 @@ import { AppSidebar } from "@/components/app-sidebar"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import {
   Field,
-  FieldContent,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -66,7 +64,7 @@ export default function AcademicsDatabasePage() {
   // Fetch materials from Supabase on mount
   useEffect(() => {
     const fetchMaterials = async () => {
-      const { data } = await supabase.from("resources").select("*")
+      const { data } = await supabase.from("resources_academics").select("*")
       if (data) setMaterials(data)
     }
     fetchMaterials()
@@ -83,7 +81,7 @@ export default function AcademicsDatabasePage() {
     }
     setLoading(true)
     // Insert resource with image URL
-    const { data: supaData, error: supaError } = await supabase.from("resources").insert([
+    const { data: supaData, error: supaError } = await supabase.from("resources_academics").insert([
       { title: form.title, desc: form.desc, image: form.image, link: form.link }
     ]).select()
     if (supaError) {
@@ -148,7 +146,7 @@ export default function AcademicsDatabasePage() {
                       const isEditing = editingId === mat.id;
                       // Delete handler
                       const handleDelete = async () => {
-                        await supabase.from("resources").delete().eq("id", mat.id);
+                        await supabase.from("resources_academics").delete().eq("id", mat.id);
                         setMaterials(materials.filter((m) => m.id !== mat.id));
                         if (editingId === mat.id) setEditingId(null);
                       };
@@ -159,7 +157,7 @@ export default function AcademicsDatabasePage() {
                       };
                       // Save edit
                       const handleEdit = async () => {
-                        await supabase.from("resources").update(editForm).eq("id", mat.id);
+                        await supabase.from("resources_academics").update(editForm).eq("id", mat.id);
                         const updated = materials.map((m) => m.id === mat.id ? { ...m, ...editForm } : m);
                         setMaterials(updated);
                         setEditingId(null);
